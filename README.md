@@ -28,8 +28,8 @@ Open http://localhost:8000
 - [x] Application management
 - [x] Dashboard statistics
 - [x] LocalStorage integration
-- [ ] Search and filtering
-- [ ] Application deadlines
+- [x] Search and filtering
+- [x] Application deadlines
 - [ ] CSV export
 - [ ] Dark mode
 - [ ] GitHub Pages deployment
@@ -38,3 +38,4 @@ Open http://localhost:8000
 
 Neha K A
 https://github.com/Nehaka-del
+

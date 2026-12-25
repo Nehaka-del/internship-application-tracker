@@ -155,3 +155,40 @@ th {
         font-size: 28px;
     }
 }
+
+form {
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.deadline-past {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.deadline-today {
+    color: #d97706;
+    font-weight: 600;
+}
+
+.deadline-upcoming {
+    color: #15803d;
+}
+
+@media (max-width: 950px) {
+    form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    form, .filters {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,11 +1,23 @@
 ﻿const STORAGE_KEY = "internship-tracker-v1";
 
-let applications = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || "[]"
-);
+let applications;
+
+try {
+    applications = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(applications)) {
+        applications = [];
+    }
+} catch {
+    applications = [];
+}
 
 const form = document.getElementById("applicationForm");
 const list = document.getElementById("applicationList");
+const search = document.getElementById("search");
+const statusFilter = document.getElementById("statusFilter");
 
 const statuses = ["Applied", "Interview", "Offer", "Rejected"];
 
@@ -14,6 +26,16 @@ function saveApplications() {
         STORAGE_KEY,
         JSON.stringify(applications)
     );
+}
+
+function todayDate() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 }
 
 function updateStats() {
@@ -29,41 +51,69 @@ function updateStats() {
 function renderApplications() {
     list.replaceChildren();
 
-    if (applications.length === 0) {
-        const row = list.insertRow();
-        const cell = row.insertCell();
+    const query = search.value.toLowerCase().trim();
+    const filter = statusFilter.value;
 
-        cell.colSpan = 4;
-        cell.className = "empty";
-        cell.textContent = "No applications yet. Add your first one!";
-    }
+    let visibleCount = 0;
 
     applications.forEach((app, index) => {
+        const matchesSearch =
+            `${app.company} ${app.role}`
+            .toLowerCase()
+            .includes(query);
+
+        const matchesStatus =
+            filter === "All" || app.status === filter;
+
+        if (!matchesSearch || !matchesStatus) return;
+
+        visibleCount++;
+
         const row = list.insertRow();
 
         row.insertCell().textContent = app.company;
         row.insertCell().textContent = app.role;
 
         const select = document.createElement("select");
+
         select.setAttribute("aria-label", "Application status");
 
         statuses.forEach(status => {
             const option = document.createElement("option");
+
             option.value = status;
             option.textContent = status;
             option.selected = app.status === status;
+
             select.appendChild(option);
         });
 
         select.addEventListener("change", () => {
             applications[index].status = select.value;
             saveApplications();
-            updateStats();
+            renderApplications();
         });
 
         row.insertCell().appendChild(select);
 
+        const deadlineCell = row.insertCell();
+
+        if (!app.deadline) {
+            deadlineCell.textContent = "Not set";
+        } else {
+            deadlineCell.textContent = app.deadline;
+
+            if (app.deadline < todayDate()) {
+                deadlineCell.className = "deadline-past";
+            } else if (app.deadline === todayDate()) {
+                deadlineCell.className = "deadline-today";
+            } else {
+                deadlineCell.className = "deadline-upcoming";
+            }
+        }
+
         const button = document.createElement("button");
+
         button.textContent = "Remove";
         button.className = "delete-btn";
 
@@ -77,6 +127,15 @@ function renderApplications() {
 
         row.insertCell().appendChild(button);
     });
+
+    if (visibleCount === 0) {
+        const row = list.insertRow();
+        const cell = row.insertCell();
+
+        cell.colSpan = 5;
+        cell.className = "empty";
+        cell.textContent = "No matching applications found.";
+    }
 
     updateStats();
 }
@@ -93,13 +152,28 @@ form.addEventListener("submit", event => {
     const status =
         document.getElementById("status").value;
 
+    const deadline =
+        document.getElementById("deadline").value;
+
     if (!company || !role) return;
 
-    applications.push({ company, role, status });
+    applications.push({
+        company,
+        role,
+        status,
+        deadline
+    });
 
     saveApplications();
-    renderApplications();
     form.reset();
+    renderApplications();
 });
+
+search.addEventListener("input", renderApplications);
+
+statusFilter.addEventListener(
+    "change",
+    renderApplications
+);
 
 renderApplications();
