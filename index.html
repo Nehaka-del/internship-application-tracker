@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<main class="container">
+
+    <header>
+        <p class="eyebrow">CAREER DASHBOARD</p>
+        <h1>Internship Tracker</h1>
+        <p>Organize your applications and track your progress.</p>
+    </header>
+
+    <section class="stats" aria-label="Application statistics">
+        <article><span>Total Applications</span><h2 id="total">0</h2></article>
+        <article><span>Applied</span><h2 id="applied">0</h2></article>
+        <article><span>Interviews</span><h2 id="interview">0</h2></article>
+        <article><span>Offers</span><h2 id="offer">0</h2></article>
+    </section>
+
+    <section class="panel">
+        <h2>Add Application</h2>
+
+        <form id="applicationForm">
+            <div>
+                <label for="company">Company</label>
+                <input id="company" placeholder="Company name" required>
+            </div>
+
+            <div>
+                <label for="role">Position</label>
+                <input id="role" placeholder="Software Intern" required>
+            </div>
+
+            <div>
+                <label for="status">Status</label>
+                <select id="status">
+                    <option>Applied</option>
+                    <option>Interview</option>
+                    <option>Offer</option>
+                    <option>Rejected</option>
+                </select>
+            </div>
+
+            <button type="submit">Add Application</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>My Applications</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationList"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

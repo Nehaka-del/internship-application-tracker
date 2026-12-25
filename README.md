@@ -1,2 +1,40 @@
-# internship-application-tracker
-A responsive web application for tracking internship applications and recruitment progress using JavaScript and LocalStorage.
+﻿# Internship Application Tracker
+
+A responsive frontend application for organizing internship applications and monitoring recruitment progress.
+
+## Features
+
+- Add and remove internship applications
+- Update application status
+- Dynamic statistics dashboard
+- Browser-based persistent storage
+- Responsive user interface
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+- LocalStorage
+
+## Run Locally
+
+python -m http.server 8000
+
+Open http://localhost:8000
+
+## Roadmap
+
+- [x] Application management
+- [x] Dashboard statistics
+- [x] LocalStorage integration
+- [ ] Search and filtering
+- [ ] Application deadlines
+- [ ] CSV export
+- [ ] Dark mode
+- [ ] GitHub Pages deployment
+
+## Author
+
+Neha K A
+https://github.com/Nehaka-del
