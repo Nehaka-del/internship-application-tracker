@@ -30,12 +30,13 @@ Open http://localhost:8000
 - [x] LocalStorage integration
 - [x] Search and filtering
 - [x] Application deadlines
-- [ ] CSV export
-- [ ] Dark mode
+- [x] CSV export
+- [x] Dark mode
 - [ ] GitHub Pages deployment
 
 ## Author
 
 Neha K A
 https://github.com/Nehaka-del
+
 
