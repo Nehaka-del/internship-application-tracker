@@ -32,7 +32,7 @@ Open http://localhost:8000
 - [x] Application deadlines
 - [x] CSV export
 - [x] Dark mode
-- [ ] GitHub Pages deployment
+- [x] GitHub Pages deployment
 
 ## Author
 
@@ -40,3 +40,13 @@ Neha K A
 https://github.com/Nehaka-del
 
 
+
+
+## Live Demo
+
+https://nehaka-del.github.io/internship-application-tracker/
+
+## Deployment
+
+The application uses GitHub Actions for automatic validation
+and deployment to GitHub Pages on every push to main.
