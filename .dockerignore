@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.venv
+node_modules
+__pycache__
+.env
+.env.*
+*.pem
+*.key
+*.csv
+*.log
+docs
+reports
+README.md

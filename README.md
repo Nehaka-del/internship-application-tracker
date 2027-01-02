@@ -50,3 +50,27 @@ https://nehaka-del.github.io/internship-application-tracker/
 
 The application uses GitHub Actions for automatic validation
 and deployment to GitHub Pages on every push to main.
+
+## Docker Deployment
+
+The application can run inside an Nginx-based Docker container.
+
+### Build and Run
+
+docker compose build
+docker compose up -d
+
+### Access Application
+
+http://127.0.0.1:8080
+
+### Health Verification
+
+docker compose ps
+curl -I http://127.0.0.1:8080
+
+### Stop Application
+
+docker compose down
+
+The container includes a health check and binds to localhost.
